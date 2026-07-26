@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms of purchase &mdash; The 100K Sales System</title>
+<meta name="description" content="What you are buying, how payment works, and what each side is responsible for.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap in">
+    <a class="mark" href="index.html">100K Sales System<span>.</span></a>
+    <a class="btn" href="index.html#fit">Check the fit</a>
+  </div>
+</header>
+<main class="narrow doc doc-anim" style="padding-block:clamp(44px,6vw,88px)">
+  <h1 class="display" style="font-size:clamp(34px,5vw,52px)">Terms of purchase</h1>
+  <p class="updated">Last updated [date] &middot; applies to purchases made after this date</p>
+  <div class="callout">
+    <p><strong>Before launch:</strong> this is a working draft, not legal advice. Have a lawyer in
+    the seller's jurisdiction check it, and replace every <b>[bracketed]</b> item with the real
+    company details.</p>
+  </div>
+
+  <h2>1. Who you are buying from</h2>
+  <p>The 100K Sales System is sold by <strong>[Legal company name]</strong>, registered at
+  <strong>[registered address]</strong>, company number <strong>[number]</strong>, VAT number
+  <strong>[VAT ID]</strong> ("we", "us"). You can reach us via the
+  <a href="contact.html">contact page</a> or at <strong>[email address]</strong>.</p>
+
+  <h2>2. What you are buying</h2>
+  <p>A digital training programme: five video modules, written materials, templates, and access to a
+  private community. Access is granted for the lifetime of the product &mdash; for as long as we
+  continue to operate it. Everything is delivered online. Nothing is shipped.</p>
+  <p>Bonuses advertised at the time of your purchase, including any one-to-one review session, are
+  part of what you bought and will be honoured even if we later withdraw them for new buyers.</p>
+
+  <h2>3. Price and payment</h2>
+  <ul>
+    <li>Prices are shown in euro and exclude VAT, which is added at checkout based on your billing country.</li>
+    <li>You can pay once or in three monthly instalments. Instalments are not a subscription: the
+    total is fixed and the plan ends after the third payment.</li>
+    <li>If an instalment fails we will retry and contact you. Access may be paused until the balance
+    is settled. We will never charge more than the total you agreed to.</li>
+    <li>Payments are handled by our payment provider. We never see or store your card details.</li>
+  </ul>
+
+  <h2>4. Access and delivery</h2>
+  <p>Access is emailed to the address you enter at checkout, normally within minutes. If it hasn't
+  arrived within an hour, check spam and then <a href="contact.html">write to us</a> &mdash; we will
+  set it up manually.</p>
+
+  <h2>5. Your licence, and what you may not do</h2>
+  <p>You get a personal, non-transferable licence to use the materials in your own business. You may
+  use the templates, scripts and frameworks freely with your own clients &mdash; that is what they
+  are for.</p>
+  <p>You may not share your login, resell or redistribute the materials, republish them as your own
+  product, or use them to build a competing training programme. We can suspend access without refund
+  if you do.</p>
+
+  <h2>6. Refunds</h2>
+  <p>Covered in full on the <a href="refund.html">refund policy page</a>, which forms part of these terms.</p>
+
+  <h2>7. Results</h2>
+  <p>This is training. It is not a business opportunity, an investment, or a guarantee of income. Any
+  figures shown anywhere on this site are outcomes reported by individual students and are not
+  typical. What you earn depends on your market, your offer, your delivery and the work you do.</p>
+
+  <h2>8. The community</h2>
+  <p>The private community is a shared space. Be useful, don't pitch, and don't share other members'
+  business details outside it. We may remove anyone who makes it a worse room; where removal follows
+  a warning, it does not come with a refund.</p>
+
+  <h2>9. Changes to the programme</h2>
+  <p>We update the material as the work changes, and updates are included at no extra cost. We may
+  retire, replace or restructure modules. If we ever close the programme entirely we will give at
+  least 30 days' notice so you can download what you need.</p>
+
+  <h2>10. Liability</h2>
+  <p>Nothing here limits liability for fraud, for death or personal injury caused by negligence, or
+  for anything else that cannot lawfully be limited. Beyond that, our total liability to you is
+  limited to the amount you paid us. We are not liable for lost profits, lost clients, or business
+  decisions you make after taking the training.</p>
+
+  <h2>11. Law</h2>
+  <p>These terms are governed by the law of <strong>[country]</strong>, and disputes go to the courts
+  of <strong>[jurisdiction]</strong>. If you bought as a consumer rather than a business, this does
+  not remove rights you have under the mandatory law of your own country.</p>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div style="max-width:260px"><a class="mark" href="index.html">100K Sales System<span style="color:var(--brass)">.</span></a></div>
+      <div><h5>Legal</h5>
+        <a href="terms.html">Terms of purchase</a><a href="privacy.html">Privacy policy</a><a href="refund.html">Refund policy</a><a href="contact.html">Contact</a></div>
+    </div>
+    <p class="fine">&copy; <span class="yr">2026</span> 100K Sales System. All rights reserved.</p>
+  </div>
+</footer>
+<script>
+  document.querySelectorAll(".yr").forEach(function(n){n.textContent=new Date().getFullYear()});
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var f = document.querySelector("footer");
+    if (f) { var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { f.classList.add("in"); io.unobserve(f); } }, { threshold: 0.1 }); io.observe(f); }
+  } else {
+    var f = document.querySelector("footer"); if (f) f.classList.add("in");
+  }
+</script>
+</body>
+</html>

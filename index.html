@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>THE 100K SALES SYSTEM</title>
+  <meta name="description"
+    content="The positioning and selling system that turns the clients you already talk to into five-figure deals. For service founders who are good at the work and quietly underpaid for it.">
+  <meta name="theme-color" content="#EFEDE8">
+  <link rel="canonical" href="https://example.com/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Charge €5,000 for the work you're doing for €500">
+  <meta property="og:description"
+    content="You don't have a pricing problem. You have a positioning problem. One client worth what ten used to be.">
+  <meta property="og:url" content="https://example.com/">
+  <meta property="og:image" content="https://example.com/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Course","name":"The 100K Sales System",
+"description":"A self-paced implementation programme teaching service-based founders to reposition an existing offer and lead the sales conversation so the same clients pay five-figure prices.",
+"provider":{"@type":"Organization","name":"100K Sales System","url":"https://example.com/"},
+"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"PT4H"}}
+</script>
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"I have never sold high ticket before. Will this work for me?","acceptedAnswer":{"@type":"Answer","text":"It is built for founders who already deliver a service well and have been paid for it at least once. You do not need sales experience."}},
+{"@type":"Question","name":"How much time does it take?","acceptedAnswer":{"@type":"Answer","text":"About four hours of material. Most people rewrite their offer in one evening and use the call structure on their next booked conversation."}},
+{"@type":"Question","name":"Why do I have to answer questions before I see the price?","acceptedAnswer":{"@type":"Answer","text":"Because the programme does nothing for some businesses. The fit check takes sixty seconds, needs no card, and ends with the full price and an honest verdict."}},
+{"@type":"Question","name":"What is the guarantee?","acceptedAnswer":{"@type":"Answer","text":"Complete modules one to four, submit your reworked offer, and run the call structure on ten real conversations within sixty days. If you have not closed a client at a materially higher price, you get a full refund."}}]}
+</script>
+</head>
+
+<body>
+  <a class="skip" href="#fit">Skip to the fit check</a>
+  <div id="prog" aria-hidden="true"
+    style="position:fixed;top:0;left:0;height:2px;width:0;background:var(--wine);z-index:60"></div>
+
+  <header class="top">
+    <div class="wrap in">
+      <a class="mark" href="/">100K Sales System<span>.</span></a>
+      <button class="btn" data-quiz>Check the fit</button>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero band" style="padding-bottom:clamp(40px,5vw,72px)">
+    <canvas id="hero-bg" aria-hidden="true"></canvas>
+    <div class="hero-overlay" aria-hidden="true"></div>
+
+    <div class="wrap hero-content" style="text-align:center">
+      <p class="label" style="justify-content:center">For service founders who are good at the work</p>
+
+      <h1 class="display" style="max-width:16ch;margin-inline:auto">
+        Charge <em>€5,000</em> for the work you're doing for €500.
+      </h1>
+
+      <p class="lede soft" style="margin:28px auto 0;max-width:44em">
+        You don't need more leads, a bigger audience, or a personality transplant.
+        You need to change what you're actually selling and how the conversation goes
+        once someone is in front of you. It takes an evening to install and you can
+        use it on your next call.
+      </p>
+
+      <div class="ctarow" style="justify-content:center;margin-top:36px">
+        <button class="btn big stack" data-quiz>
+          Check if this fits your business
+          <span class="sub">6 questions · 60 seconds · no card, no call</span>
+        </button>
+        <button class="btn big line" data-video>Watch the 6-minute breakdown</button>
+      </div>
+
+      <p class="small soft" style="margin-top:22px">
+        Self-paced · about four hours of material · 60-day close-a-client guarantee
+      </p>
+    </div>
+
+    <!-- VSL -->
+    <div class="wrap hero-content" style="margin-top:clamp(44px,5vw,72px)">
+      <div class="vsl" role="button" tabindex="0" data-video aria-label="Play the six minute breakdown">
+        <div class="vsl-inner">
+          <span class="vsl-play" aria-hidden="true"></span>
+          <span class="vsl-txt">Why your price isn't the problem — 6:12</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-hint" aria-hidden="true">
+      <span class="scroll-hint-text">Scroll</span>
+      <svg class="scroll-hint-arrow" width="20" height="28" viewBox="0 0 20 28" fill="none">
+        <rect x="7" y="0" width="6" height="16" rx="3" stroke="currentColor" stroke-width="1.5" fill="none"/>
+        <circle class="scroll-dot" cx="10" cy="6" r="1.5" fill="currentColor"/>
+        <polyline points="3,20 10,27 17,20" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ============ PAIN ============ -->
+  <section class="band dark" aria-labelledby="pain-h">
+    <div class="wrap ledger">
+      <div class="rail"><span class="n">01</span><span class="t">The diagnosis</span></div>
+      <div>
+        <h2 class="display" id="pain-h" style="max-width:17ch">You don't have a lead problem. You have a <em>€500</em>
+          problem.</h2>
+
+        <p class="lede soft" style="margin-top:26px">
+          Here's the tell: you can get people on calls. Some of them even say yes.
+          And you still end the month doing sums in your head, wondering why a business
+          that's technically working feels like a treadmill with a wage attached.
+        </p>
+        <p class="lede soft">
+          That isn't a marketing failure. Nobody buys more of you at €500 there isn't
+          enough of you. The maths breaks long before your effort does, and every piece
+          of advice you've been given makes it break faster.
+        </p>
+
+        <hr class="rule" style="margin:44px 0 0">
+        <div class="lies">
+          <div class="lie">
+            <h3 class="display">"Post more. Show up daily."</h3>
+            <p class="soft">Visibility multiplies whatever you already are. If the offer converts
+              at €500, a bigger audience gets you more €500 clients — more delivery, more calls,
+              more inbox. You scale the exhaustion, not the income.</p>
+          </div>
+          <div class="lie">
+            <h3 class="display">"Niche down harder."</h3>
+            <p class="soft">Niching without repositioning shrinks the room and keeps the number.
+              Fewer buyers paying the same price is a worse business, not a better one. Niching
+              only pays when it changes what the work is worth.</p>
+          </div>
+          <div class="lie">
+            <h3 class="display">"Get on more calls."</h3>
+            <p class="soft">More calls with a broken frame is a faster rejection machine. Ten
+              conversations a week ending in "let me think about it" doesn't build a pipeline.
+              It builds a flinch.</p>
+          </div>
+          <div class="lie">
+            <h3 class="display">"Just raise your prices."</h3>
+            <p class="soft">The most expensive advice in the industry. A bigger number on the
+              same description of the same work gets the same clients saying no faster — and you
+              conclude the market won't pay it. It will. Not for that.</p>
+          </div>
+        </div>
+
+        <div class="cost">
+          <p style="margin:0">Four clients a month at €500 is €24,000 a year. The same work,
+            the same client list, repositioned at €2,500 is <strong style="color:var(--bone)">€96,000
+              more</strong> — for the same number of conversations you're already having. That gap
+            has been running quietly in the background every month you've been getting round to it.
+            It's the most expensive line item you have and it appears nowhere in your accounts.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MECHANISM ============ -->
+  <section class="band" aria-labelledby="mech-h">
+    <div class="wrap ledger">
+      <div class="rail"><span class="n">02</span><span class="t">The mechanism</span></div>
+      <div>
+        <h2 class="display" id="mech-h" style="max-width:18ch">There is a version of you that is worth ten times more.
+        </h2>
+        <p class="lede soft" style="margin-top:26px">
+          Same skills. Same hours. Same person on the call. The only thing that changes is the
+          frame the work sits inside, and the order the conversation happens in. Three levers,
+          pulled in a fixed order. Out of order, nothing moves.
+        </p>
+
+        <p class="mechname display">The Same-Client Multiplier</p>
+
+        <ol class="levers">
+          <li>
+            <h3 class="display">The Worth Frame</h3>
+            <p class="soft">Stop selling the thing you make. Start selling the distance between
+              where they are and where they'll be, priced against what that distance is worth to
+              them. A website is €1,500. Fixing the reason their site loses 60% of enquiries is
+              €15,000. Identical work, different sentence.</p>
+            <p class="out">Your offer, rewritten, in one sitting.</p>
+          </li>
+          <li>
+            <h3 class="display">The Room Before The Room</h3>
+            <p class="soft">High ticket isn't closed on the call, it's decided before it. Three
+              moves — one in your outreach, one in your content, one in the booking step mean
+              people arrive already believing you're the expensive option and wanting it anyway.
+              You stop convincing and start confirming.</p>
+            <p class="out">Calls that are pre-sold before they start.</p>
+          </li>
+          <li>
+            <h3 class="display">The Quiet Close</h3>
+            <p class="soft">A five-turn conversation structure that removes every point where
+              you'd normally sell. You diagnose, they conclude, you price, they decide. No pitch,
+              no pressure, no closing line you have to psych yourself up to say.</p>
+            <p class="out">A script you can run nervous and still win.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TRANSFORMATION ============ -->
+  <section class="band dark" aria-labelledby="tr-h">
+    <div class="wrap ledger">
+      <div class="rail"><span class="n">03</span><span class="t">The shift</span></div>
+      <div>
+        <h2 class="display" id="tr-h" style="max-width:16ch">What changes is smaller than you think.</h2>
+        <div class="shift">
+          <div>
+            <p class="label dim">Now</p>
+            <ul class="plainlist">
+              <li>You say the price, then keep talking to soften it</li>
+              <li>Good months and dead months, with no idea which is coming</li>
+              <li>Proposals sent into silence, then the awkward follow-up</li>
+              <li>Premium work at a price that quietly resents you</li>
+              <li>Avoiding selling entirely and hoping referrals cover it</li>
+            </ul>
+          </div>
+          <div>
+            <p class="label">After</p>
+            <ul class="plainlist after">
+              <li>You say the number and then say nothing</li>
+              <li>Two clients cover a month that used to need ten</li>
+              <li>A follow-up sequence that gets replies instead of ghosts</li>
+              <li>Fewer, better clients who treat the work like it cost something</li>
+              <li>Selling that feels like diagnosing, not persuading</li>
+            </ul>
+          </div>
+        </div>
+        <p class="pricemove" style="font-size:clamp(30px,4.6vw,52px);margin-top:44px">
+          <span class="low">€500</span><span class="arw">becomes</span><span class="high">€5,000</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MODULES ============ -->
+  <section class="band" aria-labelledby="mod-h">
+    <div class="wrap ledger">
+      <div class="rail"><span class="n">04</span><span class="t">What's inside</span></div>
+      <div>
+        <h2 class="display" id="mod-h" style="max-width:17ch">Five modules. Four hours. Then you go and use it.</h2>
+        <p class="lede soft" style="margin-top:26px">
+          No sixty-hour library you'll feel guilty about. Every module ends with one thing to
+          build and one thing to send. Work as you watch and you finish with a rewritten offer,
+          a filled calendar step, and a script for the call.
+        </p>
+
+        <div class="mods">
+          <article>
+            <p class="modmeta">Module one · 48 min · The Worth Frame</p>
+            <h3 class="display">Rewrite your offer so the price stops being the conversation</h3>
+            <p class="soft">Most offers describe labour. Buyers pay for outcomes, and they pay
+              most for outcomes they can already feel the cost of not having. You'll pull your
+              service apart, find the expensive problem hiding inside it, and rebuild around
+              that including the language for saying a five-figure number out loud without
+              your voice changing.</p>
+            <p class="walk">You walk out with a repriced offer you can send today.</p>
+          </article>
+          <article>
+            <p class="modmeta">Module two · 54 min · The Room Before The Room</p>
+            <h3 class="display">Fill the calendar without becoming a full-time content creator</h3>
+            <p class="soft">Warm outreach that doesn't read like a template. Cold outreach that
+              gets answered because it leads with their problem. Content that does one job —
+              making you the obvious expensive choice. And the DM-to-booked-call path written out
+              turn by turn, including what to say when they ask "how much?" too early.</p>
+            <p class="walk">You walk out with outreach sent and the first calls booked.</p>
+          </article>
+          <article>
+            <p class="modmeta">Module three · 61 min · The Quiet Close</p>
+            <h3 class="display">Run the call so well they close themselves</h3>
+            <p class="soft">The five turns every high-ticket conversation has to take, in order,
+              with the exact questions for each. Where most people pitch, you diagnose. Where most
+              people justify, you go quiet. By the time you say the price they've argued themselves
+              into it out loud, in their own words — the only version that holds.</p>
+            <p class="walk">You walk out with a script you can run on your next call.</p>
+          </article>
+          <article>
+            <p class="modmeta">Module four · 47 min · Objections &amp; follow-up</p>
+            <h3 class="display">What to say when they say "I need to think about it"</h3>
+            <p class="soft">Nearly every objection is one of six, and each is really a question
+              they didn't ask on the call. You get the response to each not clever rebuttals, the
+              honest reframes that either close the deal or end it cleanly. Plus the follow-up
+              sequence that keeps you in the running for months without a single "just circling back".</p>
+            <p class="walk">You walk out with a follow-up system that runs itself.</p>
+          </article>
+          <article>
+            <p class="modmeta">Module five · 32 min · The 14-day run</p>
+            <h3 class="display">The two weeks that decide whether any of this was worth it</h3>
+            <p class="soft">Knowing the system changes nothing. This is the sequenced plan that
+              gets it into the world: what you rewrite on day one, who you contact on day three,
+              what you do the night before your first repriced call, and how to debrief it so call
+              two is better than call one.</p>
+            <p class="walk">You walk out with a repriced client, or a clear reason why not.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROOF ============ -->
+  <section class="band dark" aria-labelledby="pf-h">
+    <div class="wrap ledger">
+      <div class="rail"><span class="n">05</span><span class="t">Receipts</span></div>
+      <div>
+        <h2 class="display" id="pf-h" style="max-width:16ch">The only thing that matters is what happened next.</h2>
+
+        <!-- SAMPLE: quotes below are drafted to the right shape. Replace with real,
+           permissioned student quotes and verified figures before launch. -->
+        <div class="quotes">
+          <figure>
+            <blockquote>I'd been quoting €900 for brand identity work for three years and
+              wondering why I was always busy and never ahead. Module one made me realise I was
+              selling logo files to people who were actually buying "stop looking like a startup
+              nobody trusts". Same deliverables. I sent the rewritten offer to a lead who'd gone
+              quiet in March and she said yes at €7,500 without asking for a discount. I read it
+              back four times before I believed it.</blockquote>
+            <figcaption><strong>Marta L.</strong> · Brand designer, Helsinki
+              <span class="pricemove"><span class="low">€900</span><span class="arw">→</span><span
+                  class="high">€7,500</span></span>
+            </figcaption>
+          </figure>
+          <figure>
+            <blockquote>Honestly I was terrified of selling. What got me was the bit about saying
+              the number and then not talking I'd always filled the silence with a discount before
+              the client had even reacted. Four weeks in I'd signed seven clients. It's not that I
+              got braver. I stopped doing the one thing that was costing me every deal.</blockquote>
+            <figcaption><strong>Sandra B.</strong> · Marketing consultant, Vienna
+              <span class="pricemove"><span class="high">7 clients in 4 weeks</span></span>
+            </figcaption>
+          </figure>
+          <figure>
+            <blockquote>I used to open with a discount before anyone asked. Not any more. I've held
+              my price on nine consecutive proposals and lost two, which is a trade I'll take every
+              time. The two I lost were never going to value the work anyway.</blockquote>
+            <figcaption><strong>Jonas R.</strong> · Web developer, Rotterdam
+              <span class="pricemove"><span class="high">Nine held prices</span></span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <p class="tiny" style="margin-top:32px;max-width:72ch">
+          Results shown are individual outcomes reported by students. They are not typical or
+          guaranteed. This is a training programme, not a business opportunity, and nothing here
+          is a promise of income.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INSTRUCTOR ============ -->
+  <section class="band" aria-labelledby="au-h">
+    <div class="wrap ledger">
+      <div class="rail"><span class="n">06</span><span class="t">Who teaches it</span></div>
+      <div class="who-grid">
+        <div>
+          <!-- Portrait pulled from the existing ThriveCart page.
+             Self-host this file before launch rather than hotlinking the cart CDN. -->
+          <img class="portrait"
+            src="https://spark.thrivecart.com/0x0/user_assets%2F4R5QMZOR%2Fuploads%2Fimages%2Fstefanierothfotografiedeellinoora-neitola-2025-05-12016-1-1780319927.jpg"
+            alt="Ellinoora Neitola, who teaches the 100K Sales System" width="640" height="800" loading="lazy"
+            decoding="async">
+          <p class="tiny" style="margin-top:12px">Ellinoora Neitola</p>
+        </div>
+        <div>
+          <h2 class="display" id="au-h" style="max-width:15ch">I spent six years being the cheapest good option.</h2>
+          <!-- DRAFT: the specifics below are placeholders written to the right shape.
+             Replace with her actual numbers and details before launch. -->
+          <p class="soft" style="margin-top:24px"><strong style="color:var(--ink)">The number I'm
+              still slightly embarrassed by is €350.</strong> That's what I charged for a full brand
+            and messaging project in my second year. Three weeks of work, two rounds of revisions,
+            and a client who rang me on a Sunday because at that price he didn't think of me as a
+            professional. He wasn't wrong to.</p>
+          <p class="soft">The year I worked hardest was the year I earned least. Thirty-one
+            clients, almost no weekends, and not enough left at the end of it to take December off.
+            I did what everyone said to do posted more, niched harder, took more calls and all
+            it brought was more of exactly the same.</p>
+          <p class="soft">The change wasn't a strategy. It was one sentence, on one call, when I
+            was too tired to do the usual dance. Instead of listing what I'd deliver, I asked what
+            it was currently costing him not to have it. He worked it out loud: somewhere near
+            €40,000 a year in enquiries that never converted. Then I said a number four times higher
+            than anything I'd charged before, and said nothing else. The silence lasted eleven
+            seconds. I counted. Then he said yes.</p>
+          <p class="pull display">The work never got better. The sentence did.</p>
+          <p class="soft">I spent the next two years turning that accident into something
+            repeatable and the four after that teaching it. I keep doing it because the same thing
+            happens every time: someone brilliant discovers they were never underqualified, just
+            badly framed. That's fixable, it takes an evening, and almost nobody tells you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ OBJECTIONS ============ -->
+  <section class="band dark" aria-labelledby="ob-h">
+    <div class="wrap ledger">
+      <div class="rail"><span class="n">07</span><span class="t">Before you close the tab</span></div>
+      <div>
+        <h2 class="display" id="ob-h" style="max-width:15ch">Six reasons you're about to talk yourself out of it.</h2>
+        <div class="objs">
+          <div>
+            <h3 class="display">"I don't have time for another course."</h3>
+            <p class="soft">Good, this isn't one. Four hours of material, and the first hour is the
+              one that moves your price. You could watch module one tonight and send a rewritten
+              offer tomorrow morning. Everything else can wait until you've seen whether the first
+              thing works.</p>
+          </div>
+          <div>
+            <h3 class="display">"I've bought things like this and never finished them."</h3>
+            <p class="soft">Because they were built to be watched, not used. Every module here ends
+              with one artefact you build, and module five is a day-by-day plan whose only job is to
+              get you onto a real call. Finish nothing but module one and you'll still have changed
+              your price.</p>
+          </div>
+          <div>
+            <h3 class="display">"My market won't pay those prices."</h3>
+            <p class="soft">Almost everyone says this, and it's almost always true of the offer as
+              currently written. Someone in your market is charging five figures right now — not
+              because they're better at the work, but because they've attached it to a problem worth
+              five figures. Module one is about finding yours.</p>
+          </div>
+          <div>
+            <h3 class="display">"I'm not a salesperson. I hate this part."</h3>
+            <p class="soft">That's the qualification, not the disqualification. The Quiet Close was
+              built for people who find pitching physically uncomfortable — it works by removing the
+              pitch. You ask, you listen, you say the number, you stop talking. Performers usually
+              run it worse.</p>
+          </div>
+          <div>
+            <h3 class="display">"I'm not a coach. Will this fit my business?"</h3>
+            <p class="soft">It's built for expertise sold as a service: agencies, consultants,
+              designers, developers, copywriters, photographers, therapists, fractional specialists.
+              If a human has to say yes before money moves, the system applies. If you sell a
+              product off a shelf, it doesn't.</p>
+          </div>
+          <div>
+            <h3 class="display">"Why won't you just tell me the price?"</h3>
+            <p class="soft">Because this only works for a specific kind of business, and taking
+              money from someone it won't work for costs more than the sale is worth. Six questions,
+              sixty seconds, no card. At the end you get the price, the payment options, and an
+              honest verdict — including "not yet" when that's the truth.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FIT CHECK CTA ============ -->
+  <section class="band" id="fit" aria-labelledby="fit-h">
+    <div class="narrow" style="text-align:center">
+      <p class="label" style="justify-content:center">What happens next</p>
+      <h2 class="display" id="fit-h">We'd rather lose the sale than take the wrong one.</h2>
+      <p class="lede soft" style="margin:26px auto 0">
+        There is no buy button on this page. Six questions tell us whether the system does
+        anything for your business. Then you get your number, the full price, both payment
+        options, and a straight verdict including "not yet".
+      </p>
+      <div class="ctarow" style="justify-content:center;margin-top:32px">
+        <button class="btn big stack" data-quiz>
+          Start the fit check
+          <span class="sub">6 questions · 60 seconds · no card, no call</span>
+        </button>
+      </div>
+      <div class="assur" style="justify-content:center">
+        <span>Lifetime access</span><span>Payment plan available</span><span>60-day close-a-client guarantee</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GUARANTEE ============ -->
+  <section class="band dark" style="padding-block:clamp(48px,6vw,84px)" aria-labelledby="g-h">
+    <div class="narrow">
+      <p class="label">The guarantee</p>
+      <h2 class="display" id="g-h" style="font-size:clamp(26px,3.2vw,38px)">Do the work and it works, or you don't pay
+        for it.</h2>
+      <p class="soft" style="margin-top:20px">
+        Finish modules one to four, send us your rewritten offer, and run the call structure on
+        ten real conversations within sixty days. If you haven't closed a client at a materially
+        higher price than before, email us with the evidence and we refund every cent and you
+        keep the materials.
+      </p>
+      <p class="tiny">It's conditional on purpose. This only works for people who use it, and the
+        guarantee is written to protect them rather than to be a coupon. Full terms on the
+        <a href="refund.html">refund page</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="band" aria-labelledby="faq-h">
+    <div class="wrap ledger">
+      <div class="rail"><span class="n">08</span><span class="t">Questions</span></div>
+      <div>
+        <h2 class="display" id="faq-h">The ones people actually email before buying.</h2>
+        <div class="faq">
+          <details>
+            <summary>I've only closed a handful of clients. Am I too early?</summary>
+            <p>If you have a service you can deliver and you've been paid for it at least once,
+              you're the ideal case you haven't spent three years reinforcing a cheap price. If
+              you're still deciding what the business is, this is the wrong purchase today.</p>
+          </details>
+
+          <details>
+            <summary>How long until something happens?</summary>
+            <p>The offer rewrite happens the first evening. The first repriced conversation depends
+              on your pipeline if you have calls booked, that's this week. Starting cold, module two
+              is your first fortnight. Nothing happens until you have the conversation, which is why
+              module five exists.</p>
+          </details>
+
+          <details>
+            <summary>Is it live or self-paced?</summary>
+            <p>The programme is self-paced and yours for life. The support around it is live: monthly
+              office hours where you can bring a specific call, offer, or objection you couldn't answer.</p>
+          </details>
+
+          <details>
+            <summary>Do I need an audience?</summary>
+            <p>No. Module two assumes you don't. The first exercise audits the people you already have
+              access to — past clients, dormant leads, people who enquired and vanished. Most students
+              find their first repriced client in a list that already existed.</p>
+          </details>
+
+          <details>
+            <summary>What's the refund policy, exactly?</summary>
+            <p>Sixty days, conditional on doing the work: modules one to four complete, a rewritten
+              offer submitted, ten real conversations run using the structure. Meet those and if you
+              haven't closed at a higher price you get a full refund and keep everything. Details on
+              the <a href="refund.html">refund page</a>.</p>
+          </details>
+
+          <details>
+            <summary>Is there a payment plan?</summary>
+            <p>Yes a single payment or three monthly instalments. Both give identical, immediate,
+              lifetime access. You'll see both at the end of the fit check.</p>
+          </details>
+
+          <details>
+            <summary>Can my business pay for it?</summary>
+            <p>Yes. It's a business training expense in most jurisdictions and you get a proper VAT
+              invoice at checkout add your VAT number and it's handled automatically. Ask your
+              accountant about deductibility where you are.</p>
+          </details>
+
+          <details>
+            <summary>I have a question that isn't here.</summary>
+            <p>Write to us on the <a href="contact.html">contact page</a> and you'll get a straight
+              answer from a human, usually the same day. If the honest answer is "this isn't for you",
+              we'll say so a refund later costs everyone more than a no today.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CLOSE ============ -->
+  <section class="band dark" aria-labelledby="cl-h">
+    <div class="narrow" style="text-align:center">
+      <h2 class="display" id="cl-h">Twelve months from now you'll have had the conversations either way.</h2>
+      <p class="lede soft" style="margin:24px auto 0">
+        The calls happen regardless. The only open question is what number is attached to them.
+      </p>
+      <p class="pricemove" style="font-size:clamp(34px,5.4vw,60px);margin:40px 0">
+        <span class="low">€500</span><span class="arw">or</span><span class="high">€5,000</span>
+      </p>
+      <div class="ctarow" style="justify-content:center">
+        <button class="btn big stack" data-quiz>
+          Start the fit check
+          <span class="sub">6 questions · 60 seconds · then you'll see the price</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="cols">
+        <div style="max-width:260px">
+          <a class="mark" href="/">100K Sales System<span style="color:var(--brass)">.</span></a>
+          <p style="margin-top:12px;font-size:13.5px">Positioning and sales training for
+            service-based founders.</p>
+        </div>
+        <div>
+          <h5>Programme</h5>
+          <a href="#fit">Check the fit</a>
+          <a href="refund.html">Guarantee &amp; refunds</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div>
+          <h5>Legal</h5>
+          <a href="terms.html">Terms of purchase</a>
+          <a href="privacy.html">Privacy policy</a>
+          <a href="refund.html">Refund policy</a>
+        </div>
+      </div>
+      <p class="fine">
+        © <span id="yr">2026</span> 100K Sales System. All rights reserved.
+        Earnings disclaimer: any figures shown are outcomes reported by individual students and
+        are not typical, guaranteed, or a promise of results. Your outcome depends on your market,
+        your offer, and the work you do. This site is not affiliated with or endorsed by any social
+        platform.
+      </p>
+    </div>
+  </footer>
+
+  <!-- sticky bar -->
+  <div id="sticky" aria-hidden="false">
+    <div class="wrap in">
+      <span>Six questions. Then you'll see the price.</span>
+      <button class="btn" data-quiz>Check the fit</button>
+    </div>
+  </div>
+
+  <!-- video -->
+  <div id="vmodal" role="dialog" aria-modal="true" aria-label="Video">
+    <button id="vclose" aria-label="Close video">&times;</button>
+    <div class="vbox"><span>Drop the VSL embed here — Wistia, Vimeo or self-hosted, lazy-loaded on open.</span></div>
+  </div>
+
+  <!-- ===================== FIT CHECK ===================== -->
+  <div id="quiz" role="dialog" aria-modal="true" aria-label="Fit check">
+    <div class="qtop">
+      <div class="wrap in">
+        <span class="mark">100K Sales System<span>.</span></span>
+        <div class="qtrack" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="qbar"></i>
+        </div>
+        <button id="qclose" aria-label="Close the fit check">&times;</button>
+      </div>
+    </div>
+
+    <div class="qbody">
+      <section class="step on" data-step="1">
+        <p class="label">Question 1 of 6</p>
+        <h2 class="display">What do you actually sell?</h2>
+        <p class="soft">Pick the closest one. This decides whether the system applies to you at all.</p>
+        <div class="opts">
+          <button class="opt" data-q="offer_type" data-v="done-for-you"><b>Done-for-you service</b><span>Design,
+              development, marketing, video, copy, photography</span></button>
+          <button class="opt" data-q="offer_type" data-v="consulting"><b>Consulting or advisory</b><span>Paid for
+              judgement more than output</span></button>
+          <button class="opt" data-q="offer_type" data-v="coaching"><b>Coaching or mentoring</b><span>One-to-one or
+              group programmes</span></button>
+          <button class="opt" data-q="offer_type" data-v="none"><b>I don't have an offer yet</b><span>Still working out
+              what the business is</span></button>
+        </div>
+      </section>
+
+      <section class="step" data-step="2">
+        <p class="label">Question 2 of 6</p>
+        <h2 class="display">Where are you right now?</h2>
+        <p class="soft">Be honest rather than optimistic the result is only as good as this.</p>
+        <div class="opts">
+          <button class="opt" data-q="stage" data-v="prerevenue"><b>Haven't been paid for it yet</b></button>
+          <button class="opt" data-q="stage" data-v="under1k"><b>Under €1,000 per client</b></button>
+          <button class="opt" data-q="stage" data-v="1to3k"><b>€1,000 – €3,000 per client</b></button>
+          <button class="opt" data-q="stage" data-v="over3k"><b>€3,000+ per client</b></button>
+        </div>
+        <button class="qback" data-back>← Back</button>
+      </section>
+
+      <section class="step" data-step="3">
+        <p class="label">Question 3 of 6</p>
+        <h2 class="display">Your numbers.</h2>
+        <p class="soft">Two sliders. This is what we use to work out your gap.</p>
+        <div class="qfield">
+          <label for="q-price">Average price per client <output id="q-price-o">€500</output></label>
+          <input type="range" id="q-price" min="250" max="10000" step="50" value="500">
+        </div>
+        <div class="qfield">
+          <label for="q-clients">New clients per month <output id="q-clients-o">4</output></label>
+          <input type="range" id="q-clients" min="1" max="20" step="1" value="4">
+        </div>
+        <div class="qnav"><button class="btn" data-next>Continue</button><button class="qback" data-back>← Back</button>
+        </div>
+      </section>
+
+      <section class="step" data-step="4">
+        <p class="label">Question 4 of 6</p>
+        <h2 class="display">What breaks first?</h2>
+        <p class="soft">Everyone has one. Yours decides which module you start with.</p>
+        <div class="opts">
+          <button class="opt" data-q="bottleneck" data-v="volume"><b>Not enough conversations</b><span>The calendar is
+              the problem</span></button>
+          <button class="opt" data-q="bottleneck" data-v="silence"><b>They go quiet after I say the
+              price</b><span>Interest, then nothing</span></button>
+          <button class="opt" data-q="bottleneck" data-v="underprice"><b>I know I'm undercharging</b><span>And I don't
+              know how to move it</span></button>
+          <button class="opt" data-q="bottleneck" data-v="avoid"><b>I avoid selling altogether</b><span>And hope
+              referrals cover it</span></button>
+        </div>
+        <button class="qback" data-back>← Back</button>
+      </section>
+
+      <section class="step" data-step="5">
+        <p class="label">Question 5 of 6</p>
+        <h2 class="display">Could you use this in the next two weeks?</h2>
+        <p class="soft">Not whether you'll feel like it whether you could get in front of one person and try.</p>
+        <div class="opts">
+          <button class="opt" data-q="timing" data-v="now"><b>Yes — I have calls booked already</b></button>
+          <button class="opt" data-q="timing" data-v="soon"><b>Yes — I'd have to go and create them</b></button>
+          <button class="opt" data-q="timing" data-v="later"><b>Not for a month or more</b></button>
+        </div>
+        <button class="qback" data-back>← Back</button>
+      </section>
+
+      <section class="step" data-step="6">
+        <p class="label">Question 6 of 6</p>
+        <h2 class="display">Where should we send the result?</h2>
+        <p class="soft">Your number, the verdict and the price on screen in a second, and in your
+          inbox so you can look at it again when you're less enthusiastic.</p>
+        <form id="qform" class="fgrid" novalidate style="margin-top:26px">
+          <label class="sr" for="q-name">First name</label>
+          <input class="input" type="text" id="q-name" placeholder="First name" autocomplete="given-name" required>
+          <label class="sr" for="q-email">Email address</label>
+          <input class="input" type="email" id="q-email" placeholder="you@yourbusiness.com" autocomplete="email"
+            required>
+          <p class="err" id="q-err">Add a first name and a working email address.</p>
+          <label class="consent"><input type="checkbox" id="q-consent" checked>
+            <span>Send me the result plus occasional emails about pricing and sales conversations.
+              Unsubscribe in one click. We never sell your data — see the
+              <a href="privacy.html">privacy policy</a>.</span></label>
+          <div class="qnav"><button class="btn" type="submit" id="q-submit">Show me the result →</button>
+            <button class="qback" type="button" data-back>← Back</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="step" data-step="result">
+        <p class="label">Your result</p>
+        <h2 class="display" id="r-head">Here's your number.</h2>
+        <div class="rgap">
+          <p class="label dim">The gap you're leaving on the table</p>
+          <p class="rbig display" id="r-gap">€96,000</p>
+          <p class="soft" id="r-note">Per year, at a 5× reposition with the same number of
+            conversations you're already having.</p>
+        </div>
+        <p id="r-verdict">Based on your answers this fits. You have something to sell, you can get
+          in front of people, and what's breaking is fixable with a rewritten offer and a better call
+          structure. Start with <b id="r-module">Module one</b>.</p>
+
+        <div class="rprice">
+          <p class="label dim">Your investment</p>
+          <p class="pricemove" style="font-size:clamp(38px,6vw,64px)">
+            <span class="low">€699</span><span class="arw">→</span><span class="high" id="r-price">€399</span>
+          </p>
+          <p class="small soft">One payment · lifetime access · every future update included</p>
+          <div class="plans">
+            <label class="plan sel"><input type="radio" name="rplan" value="once" checked>
+              <b>Pay once</b><span>€399 — save €48</span></label>
+            <label class="plan"><input type="radio" name="rplan" value="split">
+              <b>Three payments</b><span>3 × €149 — same access today</span></label>
+          </div>
+          <a class="btn big block" id="r-checkout" href="checkout.html">Continue to checkout</a>
+          <div class="assur" style="justify-content:center;margin-top:16px">
+            <span>Secure payment</span><span>Instant delivery</span><span>60-day guarantee</span>
+          </div>
+        </div>
+        <p class="tiny" style="margin-top:20px">A copy of this result is on its way to <b id="r-email">your inbox</b>.
+        </p>
+      </section>
+
+      <section class="step" data-step="dq">
+        <p class="label">Your result</p>
+        <h2 class="display">Start with this instead.</h2>
+        <p class="soft" id="dq-reason" style="margin-top:20px"></p>
+        <p class="soft">The offer rewrite worksheet is the one-page version of module one &mdash; the
+          six questions that find the expensive problem hiding inside a service. It's free, it's the
+          part you need first, and it works whether or not you ever buy anything from us.</p>
+
+        <form id="dqform" class="fgrid" novalidate style="max-width:460px;margin-top:26px">
+          <label class="sr" for="dq-email">Email address</label>
+          <input class="input" type="email" id="dq-email" placeholder="you@yourbusiness.com" autocomplete="email"
+            required>
+          <p class="err" id="dq-err">That doesn't look like a working email address.</p>
+          <button class="btn" type="submit" id="dq-send">Send the worksheet &amp; continue</button>
+        </form>
+        <p class="done" id="dq-ok">Sent. Taking you to the checkout&hellip;</p>
+
+        <p class="tiny" style="margin-top:26px">
+          Prefer to skip it? <a href="checkout.html" id="dq-skip">Go straight to the checkout</a>.
+          The programme is the same either way &mdash; and the 60-day guarantee means you can test
+          whether it works for you without carrying the risk.
+        </p>
+      </section>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

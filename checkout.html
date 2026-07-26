@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout — The 100K Sales System</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* ── Layout ── */
+  .checkout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:start;padding-block:clamp(36px,5vw,64px)}
+  .panel{border:1px solid var(--rule);background:#FBFAF8;padding:clamp(22px,3vw,32px)}
+  .panel + .panel{margin-top:18px}
+  .panel h2{font-family:var(--serif);font-size:23px;letter-spacing:-.02em;margin-bottom:20px}
+  .summary{position:sticky;top:24px}
+  .line{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--rule-soft);font-size:15.5px}
+  .line:last-of-type{border-bottom:0}
+  .line .n{color:var(--ink-soft)}
+  .line .v{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .total{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid var(--rule);margin-top:8px;padding-top:18px}
+  .total .v{font-family:var(--serif);font-size:34px;color:var(--wine)}
+  .incl{list-style:none;margin:22px 0 0;padding:0}
+  .incl li{position:relative;padding:7px 0 7px 20px;font-size:14.5px;color:var(--ink-soft)}
+  .incl li::before{content:"";position:absolute;left:0;top:1.05em;width:8px;height:1px;background:var(--wine)}
+  .payopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+  .payopt{border:1px solid var(--rule);padding:15px;text-align:center;cursor:pointer;font-weight:600;font-size:15px;background:var(--bone);transition:border-color .2s ease,box-shadow .2s ease,background .2s ease,transform .15s ease}
+  .payopt:hover{transform:translateY(-1px);box-shadow:0 2px 8px rgba(22,23,26,.07)}
+  .payopt.sel{border-color:var(--wine);box-shadow:inset 3px 0 0 var(--wine);background:#fff}
+  .cardbox{border:1px solid var(--rule);padding:16px;background:#fff;font-size:15px;color:var(--ink-faint)}
+  .cardrow{display:grid;grid-template-columns:1fr 90px 80px;gap:10px;margin-top:12px}
+  .paypal{border:1px solid var(--rule);padding:26px;text-align:center;color:var(--ink-soft);font-size:15px;background:#fff}
+  .steps{display:flex;gap:22px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);padding:18px 0;border-bottom:1px solid var(--rule)}
+  .steps b{color:var(--wine);font-weight:600}
+  .guar{border-left:2px solid var(--wine);padding-left:20px;margin-top:22px}
+  .guar h3{font-family:var(--serif);font-size:20px;margin-bottom:8px}
+  .trust{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;font-size:13px;color:var(--ink-faint)}
+  #paid{display:none}
+  #paid.on{display:block}
+
+  /* ── Keyframe animations ── */
+  @keyframes fadeSlideUp{
+    from{opacity:0;transform:translateY(22px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  @keyframes fadeSlideRight{
+    from{opacity:0;transform:translateX(-14px)}
+    to{opacity:1;transform:translateX(0)}
+  }
+  @keyframes shimmer{
+    0%{background-position:200% center}
+    100%{background-position:-200% center}
+  }
+  @keyframes pulse{
+    0%,100%{box-shadow:0 0 0 0 rgba(122,46,48,.35)}
+    50%{box-shadow:0 0 0 10px rgba(122,46,48,0)}
+  }
+  @keyframes checkDraw{
+    from{stroke-dashoffset:36}
+    to{stroke-dashoffset:0}
+  }
+  @keyframes circleDraw{
+    from{stroke-dashoffset:170}
+    to{stroke-dashoffset:0}
+  }
+  @keyframes scaleBounce{
+    0%{transform:scale(0);opacity:0}
+    60%{transform:scale(1.15);opacity:1}
+    100%{transform:scale(1);opacity:1}
+  }
+  @keyframes lineSlide{
+    from{opacity:0;transform:translateX(-10px)}
+    to{opacity:1;transform:translateX(0)}
+  }
+  @keyframes stepUnderline{
+    from{width:0}
+    to{width:100%}
+  }
+  @keyframes inputGlow{
+    0%{box-shadow:0 0 0 0 rgba(122,46,48,.18)}
+    100%{box-shadow:0 0 0 4px rgba(122,46,48,.08)}
+  }
+
+  /* ── Step indicator animation ── */
+  .steps span{position:relative}
+  .steps b::after{
+    content:"";position:absolute;bottom:-1px;left:0;height:2px;background:var(--wine);
+    animation:stepUnderline .5s .3s ease both;
+  }
+
+  /* ── Panel entrance ── */
+  .anim-panel{
+    opacity:0;animation:fadeSlideUp .55s ease both;
+  }
+  .anim-panel:nth-child(1){animation-delay:.1s}
+  .anim-panel:nth-child(2){animation-delay:.22s}
+  .anim-panel:nth-child(3){animation-delay:.34s}
+
+  /* ── Summary sidebar entrance ── */
+  .anim-summary{
+    opacity:0;animation:fadeSlideUp .55s .18s ease both;
+  }
+
+  /* ── Order lines stagger ── */
+  .line.anim-line{
+    opacity:0;animation:lineSlide .4s ease both;
+  }
+
+  /* ── Input focus glow ── */
+  .checkout .input:focus{
+    animation:inputGlow .3s ease forwards;
+  }
+
+  /* ── CTA button shimmer ── */
+  .btn.big.block{
+    position:relative;overflow:hidden;
+    background-image:linear-gradient(110deg,var(--wine) 30%,var(--wine-hi) 50%,var(--wine) 70%);
+    background-size:200% 100%;
+  }
+  .btn.big.block:not([disabled]):hover{
+    animation:shimmer 1.8s ease infinite;
+  }
+  .btn.big.block:not([disabled]){
+    animation:pulse 2.4s 1.5s ease infinite;
+  }
+
+  /* ── Trust row entrance ── */
+  .trust span{
+    opacity:0;animation:fadeSlideRight .4s ease both;
+  }
+  .trust span:nth-child(1){animation-delay:.5s}
+  .trust span:nth-child(2){animation-delay:.65s}
+  .trust span:nth-child(3){animation-delay:.8s}
+
+  /* ── Payment pane transitions ── */
+  #card-pane,#paypal-pane{
+    transition:opacity .25s ease,transform .25s ease;
+  }
+  #card-pane[hidden],#paypal-pane[hidden]{
+    display:block!important;opacity:0;transform:translateY(6px);height:0;overflow:hidden;margin:0;padding:0;border:0;
+  }
+
+  /* ── Guarantee panel hover ── */
+  .guar{
+    transition:border-color .25s ease,padding-left .25s ease;
+  }
+  .guar:hover{
+    border-color:var(--wine-hi);padding-left:24px;
+  }
+
+  /* ── Success state ── */
+  #paid.on{
+    animation:fadeSlideUp .6s ease both;
+  }
+  .checkmark-circle{
+    width:72px;height:72px;margin:0 auto 28px;
+  }
+  .checkmark-circle svg{
+    width:72px;height:72px;
+  }
+  .checkmark-circle .circle{
+    fill:none;stroke:var(--wine);stroke-width:2.5;
+    stroke-dasharray:170;stroke-dashoffset:170;
+  }
+  #paid.on .checkmark-circle .circle{
+    animation:circleDraw .6s .15s ease both;
+  }
+  .checkmark-circle .check{
+    fill:none;stroke:var(--wine);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;
+    stroke-dasharray:36;stroke-dashoffset:36;
+  }
+  #paid.on .checkmark-circle .check{
+    animation:checkDraw .35s .65s ease both;
+  }
+  #paid.on .display{
+    opacity:0;animation:fadeSlideUp .5s .5s ease both;
+  }
+  #paid.on .lede{
+    opacity:0;animation:fadeSlideUp .5s .65s ease both;
+  }
+  #paid.on .callout{
+    opacity:0;animation:fadeSlideUp .5s .8s ease both;
+  }
+  #paid.on .btn{
+    opacity:0;animation:fadeSlideUp .5s .95s ease both;
+  }
+
+  /* ── Include-list entrance ── */
+  .incl li{
+    opacity:0;animation:fadeSlideRight .35s ease both;
+  }
+  .incl li:nth-child(1){animation-delay:.4s}
+  .incl li:nth-child(2){animation-delay:.5s}
+  .incl li:nth-child(3){animation-delay:.6s}
+
+  /* ── Steps header entrance ── */
+  .steps{
+    opacity:0;animation:fadeSlideUp .45s .05s ease both;
+  }
+
+  @media (max-width:860px){
+    .checkout{grid-template-columns:1fr}
+    .summary{position:static;order:-1}
+    .payopts{grid-template-columns:1fr}
+    .cardrow{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap in">
+    <a class="mark" href="index.html">100K Sales System<span>.</span></a>
+    <span class="small soft">Secure checkout</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="steps"><span><b>1. Your details</b></span><span>2. Payment</span><span>3. Access</span></div>
+
+  <div class="checkout" id="form-view">
+    <!-- LEFT: the form -->
+    <div>
+      <div class="panel anim-panel">
+        <h2>Your details</h2>
+        <form id="pay" novalidate>
+          <div class="fgrid two">
+            <div><label class="flabel" for="fname">First name</label><input class="input" id="fname" autocomplete="given-name" required></div>
+            <div><label class="flabel" for="lname">Last name</label><input class="input" id="lname" autocomplete="family-name" required></div>
+          </div>
+          <div style="margin-top:14px"><label class="flabel" for="email">Email — this is where access is sent</label>
+            <input class="input" type="email" id="email" autocomplete="email" required></div>
+          <div style="margin-top:14px"><label class="flabel" for="company">Business name <span class="tiny">(optional)</span></label>
+            <input class="input" id="company" autocomplete="organization"></div>
+
+          <h2 style="margin-top:34px">Billing</h2>
+          <div class="fgrid two">
+            <div><label class="flabel" for="country">Country</label>
+              <select class="input" id="country" autocomplete="country-name">
+                <option>Germany</option><option>Austria</option><option>Switzerland</option>
+                <option>Finland</option><option>Netherlands</option><option>Belgium</option>
+                <option>France</option><option>Spain</option><option>Italy</option>
+                <option>Ireland</option><option>Sweden</option><option>Denmark</option>
+                <option>Poland</option><option>Portugal</option><option>United Kingdom</option>
+                <option>United States</option><option>Canada</option><option>Australia</option>
+                <option>Nigeria</option><option>Other</option>
+              </select></div>
+            <div><label class="flabel" for="vat">VAT number <span class="tiny">(optional)</span></label>
+              <input class="input" id="vat" placeholder="DE123456789"></div>
+          </div>
+
+          <h2 style="margin-top:34px">Payment</h2>
+          <div class="payopts">
+            <div class="payopt sel" data-pay="card">Card</div>
+            <div class="payopt" data-pay="paypal">PayPal</div>
+          </div>
+
+          <!-- Card fields are a visual shell. Mount Stripe Elements (or the
+               ThriveCart embed) on #card-element and delete the shell. Never
+               collect raw card numbers into your own inputs. -->
+          <div id="card-pane">
+            <div id="card-element" class="cardbox">
+              Card number
+              <div class="cardrow">
+                <input class="input" inputmode="numeric" placeholder="4242 4242 4242 4242" aria-label="Card number">
+                <input class="input" inputmode="numeric" placeholder="MM / YY" aria-label="Expiry">
+                <input class="input" inputmode="numeric" placeholder="CVC" aria-label="Security code">
+              </div>
+            </div>
+          </div>
+          <div id="paypal-pane" class="paypal" hidden>You'll be redirected to PayPal to approve the payment, then brought straight back.</div>
+
+          <label class="consent" style="margin-top:22px">
+            <input type="checkbox" id="agree">
+            <span>I agree to the <a href="terms.html">terms of purchase</a> and the
+            <a href="refund.html">refund policy</a>, and I understand access is delivered
+            immediately by email.</span>
+          </label>
+          <p class="err" id="err">Fill in your name, a working email address, and tick the box.</p>
+
+          <button class="btn big block" type="submit" id="submit" style="margin-top:20px">
+            Complete order — <span id="btn-amount">€399</span>
+          </button>
+          <div class="trust">
+            <span>256-bit encrypted</span><span>Visa · Mastercard · Amex · PayPal</span><span>VAT invoice issued automatically</span>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel anim-panel">
+        <div class="guar">
+          <h3>60-day close-a-client guarantee</h3>
+          <p class="small soft" style="margin:0">Finish modules one to four, send us your rewritten
+          offer, and run the call structure on ten real conversations. No client closed at a
+          materially higher price? Full refund, and you keep the materials.
+          <a href="refund.html">Read the terms</a>.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: order summary -->
+    <aside class="panel summary anim-summary">
+      <h2>Your order</h2>
+      <div class="line"><span class="n">The 100K Sales System — 5 modules</span><span class="v">Included</span></div>
+      <div class="line"><span class="n">The Call Kit</span><span class="v">Included</span></div>
+      <div class="line"><span class="n">The Outreach Vault</span><span class="v">Included</span></div>
+      <div class="line"><span class="n">Offer rewrite prompts</span><span class="v">Included</span></div>
+      <div class="line"><span class="n">Community + monthly office hours</span><span class="v">Included</span></div>
+      <div class="line"><span class="n">3 bonuses</span><span class="v">Included</span></div>
+
+      <div class="line" style="margin-top:10px"><span class="n">Plan</span><span class="v" id="plan-name">One payment</span></div>
+      <div class="line"><span class="n">Subtotal</span><span class="v" id="subtotal">€399</span></div>
+      <div class="line"><span class="n">VAT</span><span class="v">Calculated at payment</span></div>
+      <div class="total"><span>Due today</span><span class="v" id="due">€399</span></div>
+      <p class="tiny" id="plan-note" style="margin-top:12px">One payment. Lifetime access, all future updates included.</p>
+
+      <ul class="incl">
+        <li>Instant access by email</li>
+        <li>Lifetime access, never expires</li>
+        <li>Cancel nothing — there's no subscription</li>
+      </ul>
+
+      <p class="tiny" style="margin-top:20px">Switch plan:
+        <button class="qback" data-plan="once" style="margin:0;padding:0;text-decoration:underline">one payment</button> ·
+        <button class="qback" data-plan="split" style="margin:0;padding:0;text-decoration:underline">three payments</button>
+      </p>
+    </aside>
+  </div>
+
+  <!-- success state -->
+  <div id="paid" class="narrow" style="padding-block:clamp(56px,8vw,120px);text-align:center">
+    <div class="checkmark-circle">
+      <svg viewBox="0 0 56 56">
+        <circle class="circle" cx="28" cy="28" r="26"/>
+        <polyline class="check" points="17 29 25 37 39 21"/>
+      </svg>
+    </div>
+    <p class="label" style="justify-content:center">Order complete</p>
+    <h1 class="display" style="font-size:clamp(34px,5vw,56px)">You're in. Check your email.</h1>
+    <p class="lede soft" style="margin:24px auto 0">Access has been sent to
+      <b id="paid-email">your inbox</b>. If it isn't there in five minutes, look in spam,
+      then write to us and we'll sort it out in person.</p>
+    <div class="callout" style="text-align:left;max-width:520px;margin:36px auto">
+      <p><strong>Do this first:</strong> watch module one tonight and rewrite your offer before
+      you touch anything else. It's the hour that moves your price. Everything after it is easier.</p>
+    </div>
+    <a class="btn big" href="index.html">Back to the programme</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div style="max-width:260px"><a class="mark" href="index.html">100K Sales System<span style="color:var(--brass)">.</span></a></div>
+      <div><h5>Legal</h5>
+        <a href="terms.html">Terms of purchase</a><a href="privacy.html">Privacy policy</a><a href="refund.html">Refund policy</a><a href="contact.html">Contact</a></div>
+    </div>
+    <p class="fine">© <span class="yr">2026</span> 100K Sales System. Payments are processed by our
+    payment provider; card details never touch this server.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var PRICES = {
+    once:  { label: "One payment",    today: 399, sub: "€399", note: "One payment. Lifetime access, all future updates included." },
+    split: { label: "Three payments", today: 149, sub: "3 × €149", note: "€149 today, then two monthly payments of €149. Same access immediately." }
+  };
+  var params = new URLSearchParams(location.search);
+  var plan = PRICES[params.get("plan")] ? params.get("plan") : "once";
+
+  if (params.get("email")) document.getElementById("email").value = params.get("email");
+  if (params.get("name")) document.getElementById("fname").value = params.get("name");
+
+  function paint() {
+    var p = PRICES[plan];
+    document.getElementById("plan-name").textContent = p.label;
+    document.getElementById("subtotal").textContent = p.sub;
+    document.getElementById("due").textContent = "€" + p.today;
+    document.getElementById("btn-amount").textContent = "€" + p.today;
+    document.getElementById("plan-note").textContent = p.note;
+  }
+  paint();
+  document.querySelectorAll("[data-plan]").forEach(function (b) {
+    b.addEventListener("click", function () { plan = b.dataset.plan; paint(); });
+  });
+
+  document.querySelectorAll(".payopt").forEach(function (o) {
+    o.addEventListener("click", function () {
+      document.querySelectorAll(".payopt").forEach(function (x) { x.classList.remove("sel"); });
+      o.classList.add("sel");
+      var card = o.dataset.pay === "card";
+      document.getElementById("card-pane").hidden = !card;
+      document.getElementById("paypal-pane").hidden = card;
+    });
+  });
+
+  document.getElementById("pay").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = document.getElementById("fname"), em = document.getElementById("email"), ok = document.getElementById("agree");
+    var bad = !f.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value) || !ok.checked;
+    f.classList.toggle("bad", !f.value.trim());
+    em.classList.toggle("bad", !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value));
+    document.getElementById("err").classList.toggle("on", bad);
+    if (bad) return;
+
+    /* ------------------------------------------------------------------
+       HAND OFF TO YOUR PROCESSOR HERE.
+       Stripe:      stripe.confirmPayment({ elements, confirmParams:{ return_url } })
+       ThriveCart:  post to the cart URL, or replace this page with the embed
+       PayPal:      paypal.Buttons(...).render('#paypal-pane')
+       The demo below just shows the success state.
+    ------------------------------------------------------------------ */
+    var btn = document.getElementById("submit");
+    btn.disabled = true; btn.textContent = "Processing…";
+    setTimeout(function () {
+      if (window.dataLayer) window.dataLayer.push({ event: "purchase", plan: plan, value: PRICES[plan].today, currency: "EUR" });
+      document.getElementById("form-view").style.display = "none";
+      document.querySelector(".steps").style.display = "none";
+      document.getElementById("paid-email").textContent = em.value.trim();
+      document.getElementById("paid").classList.add("on");
+      scrollTo(0, 0);
+    }, 900);
+  });
+
+  document.querySelectorAll(".yr").forEach(function (n) { n.textContent = new Date().getFullYear(); });
+
+  /* ── Stagger order-line animations ── */
+  document.querySelectorAll(".summary .line").forEach(function (el, i) {
+    el.classList.add("anim-line");
+    el.style.animationDelay = (.25 + i * .08) + "s";
+  });
+
+  /* ── Reduced motion: skip all custom animations ── */
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll(".anim-panel,.anim-summary,.anim-line,.trust span,.incl li,.steps").forEach(function (el) {
+      el.style.animation = "none";
+      el.style.opacity = "1";
+      el.style.transform = "none";
+    });
+  }
+})();
+</script>
+</body>
+</html>

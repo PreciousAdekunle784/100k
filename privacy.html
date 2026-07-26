@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy &mdash; The 100K Sales System</title>
+<meta name="description" content="What we collect, why, who processes it, and how to get it deleted.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap in">
+    <a class="mark" href="index.html">100K Sales System<span>.</span></a>
+    <a class="btn" href="index.html#fit">Check the fit</a>
+  </div>
+</header>
+<main class="narrow doc doc-anim" style="padding-block:clamp(44px,6vw,88px)">
+  <h1 class="display" style="font-size:clamp(34px,5vw,52px)">Privacy policy</h1>
+  <p class="updated">Last updated [date]</p>
+  <div class="callout">
+    <p><strong>Before launch:</strong> this is a working draft, not legal advice. Have a lawyer in
+    the seller's jurisdiction check it, and replace every <b>[bracketed]</b> item with the real
+    company details.</p>
+  </div>
+
+  <p class="lede">We collect the minimum needed to sell you a training programme and send you useful
+  email. We do not sell your data, and no advertising network is reading this page.</p>
+
+  <h2>Who is responsible</h2>
+  <p>The data controller is <strong>[Legal company name]</strong>, <strong>[registered address]</strong>.
+  Data questions go to <strong>[privacy email]</strong>.</p>
+
+  <h2>What we collect, and why</h2>
+  <ul>
+    <li><strong>Name and email from the fit check</strong> &mdash; to send your result and, if you
+    ticked the box, occasional emails. Basis: consent.</li>
+    <li><strong>Your fit check answers</strong> &mdash; to calculate your result and keep the emails
+    relevant rather than generic. Basis: consent.</li>
+    <li><strong>Billing details and order history</strong> &mdash; to take payment, issue a VAT
+    invoice, and meet tax law. Basis: contract and legal obligation.</li>
+    <li><strong>Basic analytics</strong>: pages viewed, referrer, campaign tags &mdash; to see which
+    pages work. Basis: consent, where required.</li>
+  </ul>
+  <p>We do not collect card numbers. Payment details go straight to our payment provider and never
+  touch this site.</p>
+
+  <h2>Who else sees it</h2>
+  <p>Only the suppliers who make it work: <strong>[email platform]</strong>,
+  <strong>[payment provider]</strong>, <strong>[hosting]</strong>, <strong>[community platform]</strong>
+  and <strong>[analytics]</strong>. Each is bound by a data processing agreement. Nobody buys your
+  data from us, because we don't sell it.</p>
+
+  <h2>How long we keep it</h2>
+  <ul>
+    <li><strong>Marketing contacts:</strong> until you unsubscribe, then a suppression record so we
+    don't email you again by accident.</li>
+    <li><strong>Order and invoice records:</strong> as long as tax law requires, typically seven to
+    ten years.</li>
+    <li><strong>Fit check answers with no purchase:</strong> 24 months.</li>
+  </ul>
+
+  <h2>Your rights</h2>
+  <p>You can ask for a copy of your data, correct it, delete it, restrict how we use it, take it
+  elsewhere, or object to marketing. One email to <strong>[privacy email]</strong> and we act within
+  30 days. You can also complain to your national data protection authority.</p>
+
+  <h2>Email</h2>
+  <p>Every email has a one-click unsubscribe and it works immediately. We do not run re-engagement
+  sequences on people who have opted out.</p>
+
+  <h2>Cookies</h2>
+  <p>Essential cookies keep the checkout working. Anything analytics-related runs only after you
+  accept it. There is no advertising pixel on this site unless one is listed in the banner.</p>
+
+  <h2>Transfers outside the EEA</h2>
+  <p>Some suppliers are based outside the EEA. Where that happens, transfers are covered by Standard
+  Contractual Clauses or an adequacy decision.</p>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div style="max-width:260px"><a class="mark" href="index.html">100K Sales System<span style="color:var(--brass)">.</span></a></div>
+      <div><h5>Legal</h5>
+        <a href="terms.html">Terms of purchase</a><a href="privacy.html">Privacy policy</a><a href="refund.html">Refund policy</a><a href="contact.html">Contact</a></div>
+    </div>
+    <p class="fine">&copy; <span class="yr">2026</span> 100K Sales System. All rights reserved.</p>
+  </div>
+</footer>
+<script>
+  document.querySelectorAll(".yr").forEach(function(n){n.textContent=new Date().getFullYear()});
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var f = document.querySelector("footer");
+    if (f) { var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { f.classList.add("in"); io.unobserve(f); } }, { threshold: 0.1 }); io.observe(f); }
+  } else {
+    var f = document.querySelector("footer"); if (f) f.classList.add("in");
+  }
+</script>
+</body>
+</html>

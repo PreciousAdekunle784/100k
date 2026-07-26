@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact &mdash; The 100K Sales System</title>
+  <meta name="description" content="How to reach us before buying, after buying, or about a refund.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="top">
+    <div class="wrap in">
+      <a class="mark" href="index.html">100K Sales System<span>.</span></a>
+      <a class="btn" href="index.html#fit">Check the fit</a>
+    </div>
+  </header>
+  <main class="narrow doc doc-anim" style="padding-block:clamp(44px,6vw,88px)">
+    <h1 class="display" style="font-size:clamp(34px,5vw,52px)">Talk to a person</h1>
+    <p class="updated">Last updated [date]</p>
+
+    <p class="lede">A person reads these. You will normally get an answer the same working day, and it
+      will be a straight one including "don't buy this" when that's the honest answer.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:36px 0">
+      <div class="contact-card" style="border:1px solid var(--rule);padding:24px;animation-delay:.15s">
+        <h3 style="font-family:var(--serif);font-size:21px;margin-bottom:8px">Before you buy</h3>
+        <p class="small soft" style="margin:0">Not sure it fits? Say what you sell and what you charge
+          and we'll tell you honestly. <strong>[hello email]</strong></p>
+      </div>
+      <div class="contact-card" style="border:1px solid var(--rule);padding:24px;animation-delay:.25s">
+        <h3 style="font-family:var(--serif);font-size:21px;margin-bottom:8px">Access problems</h3>
+        <p class="small soft" style="margin:0">Bought and nothing arrived? Check spam first, then write
+          and we'll fix it manually. <strong>[support email]</strong></p>
+      </div>
+      <div class="contact-card" style="border:1px solid var(--rule);padding:24px;animation-delay:.35s">
+        <h3 style="font-family:var(--serif);font-size:21px;margin-bottom:8px">Refunds</h3>
+        <p class="small soft" style="margin:0">Claim the guarantee or ask how it works.
+          <strong>[refunds email]</strong> &middot; <a href="refund.html">Policy</a>
+        </p>
+      </div>
+      <div class="contact-card" style="border:1px solid var(--rule);padding:24px;animation-delay:.45s">
+        <h3 style="font-family:var(--serif);font-size:21px;margin-bottom:8px">Invoices &amp; VAT</h3>
+        <p class="small soft" style="margin:0">Need the invoice reissued with a VAT number or a
+          different company name? Send the order number. <strong>[billing email]</strong></p>
+      </div>
+    </div>
+
+    <h2>Send a message</h2>
+    <form id="cform" class="fgrid" novalidate style="margin-top:20px">
+      <div class="fgrid two">
+        <div><label class="flabel" for="c-name">Your name</label><input class="input" id="c-name" required></div>
+        <div><label class="flabel" for="c-email">Email</label><input class="input" type="email" id="c-email" required>
+        </div>
+      </div>
+      <div><label class="flabel" for="c-topic">What's this about</label>
+        <select class="input" id="c-topic">
+          <option>Deciding whether to buy</option>
+          <option>Access problem</option>
+          <option>Refund or guarantee</option>
+          <option>Invoice or VAT</option>
+          <option>Partnership or affiliate</option>
+          <option>Something else</option>
+        </select>
+      </div>
+      <div><label class="flabel" for="c-msg">Message</label>
+        <textarea class="input" id="c-msg" rows="6" required
+          placeholder="If it's about whether this fits &mdash; tell us what you sell and what you currently charge. That's all we need."></textarea>
+      </div>
+      <p class="err" id="c-err">Add your name, a working email address, and a message.</p>
+      <button class="btn" type="submit" id="c-send" style="justify-self:start">Send message</button>
+      <p class="done" id="c-ok">Sent. You'll hear back from a person, usually within a day.</p>
+    </form>
+
+    <h2>Company details</h2>
+    <p><strong>[Legal company name]</strong><br>
+      [Street address]<br>[Postcode, city]<br>[Country]<br>
+      Company number [number] &middot; VAT [VAT ID]</p>
+
+    <p class="tiny" style="margin-top:36px">To wire this form up, point <code>CONTACT_ENDPOINT</code>
+      in the script below at a Formspree, Zapier or Make webhook. Until then it validates and shows the
+      success state without sending.</p>
+
+    <script>
+      var CONTACT_ENDPOINT = "";
+      document.getElementById("cform").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var re = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+        var n = document.getElementById("c-name"), m = document.getElementById("c-email"), t = document.getElementById("c-msg");
+        var bad = !n.value.trim() || !re.test(m.value) || !t.value.trim();
+        n.classList.toggle("bad", !n.value.trim());
+        t.classList.toggle("bad", !t.value.trim());
+        m.classList.toggle("bad", !re.test(m.value));
+        document.getElementById("c-err").classList.toggle("on", bad);
+        if (bad) return;
+        var payload = { name: n.value.trim(), email: m.value.trim(), topic: document.getElementById("c-topic").value, message: t.value.trim() };
+        function finish() {
+          document.querySelectorAll("#cform input, #cform textarea, #cform select, #cform button").forEach(function (x) { x.disabled = true; });
+          document.getElementById("c-ok").classList.add("on");
+        }
+        if (!CONTACT_ENDPOINT) { console.info("[contact message - no endpoint set]", payload); finish(); return; }
+        fetch(CONTACT_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }).then(finish).catch(finish);
+      });
+    </script>
+
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="cols">
+        <div style="max-width:260px"><a class="mark" href="index.html">100K Sales System<span
+              style="color:var(--brass)">.</span></a></div>
+        <div>
+          <h5>Legal</h5>
+          <a href="terms.html">Terms of purchase</a><a href="privacy.html">Privacy policy</a><a
+            href="refund.html">Refund policy</a><a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <p class="fine">&copy; <span class="yr">2026</span> 100K Sales System. All rights reserved.</p>
+    </div>
+  </footer>
+  <script>
+    document.querySelectorAll(".yr").forEach(function (n) { n.textContent = new Date().getFullYear() });
+    /* footer entrance */
+    if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      var f = document.querySelector("footer");
+      if (f) { var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { f.classList.add("in"); io.unobserve(f); } }, { threshold: 0.1 }); io.observe(f); }
+    } else {
+      var f = document.querySelector("footer"); if (f) f.classList.add("in");
+    }
+  </script>
+</body>
+
+</html>
